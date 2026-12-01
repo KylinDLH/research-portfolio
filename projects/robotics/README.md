@@ -2,9 +2,21 @@
 
 ## Optical-flow recovery
 
-**University of Electronic Science and Technology of China, research assistant, September–November 2026.** I worked on C firmware for a tethered UAV using an STM32F405 and FreeRTOS. An intermittent sensor fault exposed a timing bug. A brief valid observation could reset the continuous-loss timer even when most recent observations were unreliable.
+**Research assistant, University of Electronic Science and Technology of China · September–November 2026.** On the STM32F405 flight controller, a brief valid-looking optical-flow observation could reset the continuous-loss timer. I reproduced the fault with intermittent input, changed the C recovery logic, and verified the firmware build on the board.
 
-I changed the recovery logic to account for accumulated invalid time and distinguish fresh observations from repeated frames. I reproduced the earlier failure with injected sensor sequences and checked the revised behavior, including timestamp wraparound. After compiling and flashing the firmware, I verified the complete 1 MiB flash read-back. The evidence for this change comes from regression tests and board-level verification.
+![Three aligned traces showing valid input and acceptance before and after the fix](../../gallery/optical-flow-replay.png)
+
+**Read the trace.** This is a host replay of the archived and revised C implementations with identical, synthetic inputs. A raised interval means that the input was marked valid or that the respective gate accepted it. The test begins with a healthy signal. From 60 ms onward, it alternates 60 ms of invalid input with 20 ms of apparent validity.
+
+| Time | Input and observed behavior |
+|---|---|
+| 120 ms | Both versions accept the first short pulse. The revised logic still permits brief losses. |
+| 200 ms | Both see another pulse. The old timer has reset. The revised gate has accumulated enough invalid time to require fresh evidence and rejects the pulse. |
+| 400, 420, 440 ms | Three distinct valid frames arrive. The revised gate accepts the third at 440 ms, after 40 ms of sustained recovery. |
+
+[Inspect all 93 timestamped inputs and outputs](recovery-replay.csv)
+
+**Implementation and verification.** I accumulated invalid time since the last sustained recovery. After 100 ms of accumulated loss, recovery requires three distinct valid frame timestamps spanning at least 30 ms. Re-reading one frame on successive control ticks cannot satisfy that condition. The regression suite also exercised repeated timestamps and timer wraparound. I flashed the revised firmware and verified a full 1 MiB read-back. These results cover host tests and board programming. Flight performance remained unverified.
 
 [Team firmware repository](https://github.com/Josezs/f570) (collaborator access).
 

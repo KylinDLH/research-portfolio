@@ -16,7 +16,7 @@ Running the team's [path workflow](https://github.com/ZZH-0427/CPT204-Group-Proj
 
 ### PuPath campus navigation
 
-Our CPT208 team developed a mobile-first campus tour prototype for XJTLU. Visitors can explore points of interest and follow routes for different campus tasks. The process portfolio records the user research, design alternatives, usability evaluation, and prototype iterations. [Try PuPath](https://xjtlu25-26-cpt208-groupb3-4.github.io/PuPath/) · [Team design portfolio](https://github.com/xjtlu25-26-cpt208-groupb3-4/campus-tour-portfolio)
+I contributed to implementation, testing, and populating the campus guide for our CPT208 team’s mobile-first XJTLU campus tour. The [team contribution table](https://xjtlu25-26-cpt208-groupb3-4.github.io/campus-tour-portfolio/) records how we divided the work. Visitors can explore points of interest and follow routes for different campus tasks. The process portfolio records the user research, design alternatives, usability evaluation, and prototype iterations. [Try PuPath](https://xjtlu25-26-cpt208-groupb3-4.github.io/PuPath/) · [Team design portfolio](https://github.com/xjtlu25-26-cpt208-groupb3-4/campus-tour-portfolio)
 
 <img src="../../gallery/pupath-map.jpg" alt="Revised PuPath campus map interface" width="260">
 
