@@ -4,7 +4,7 @@ I’m an Information and Computing Science undergraduate at Xi’an Jiaotong-Liv
 
 ![Left, proposed and selected grasps on transparent objects in simulation. Right, a damaged small seal script glyph and a magnified detail of its vectorized strokes.](gallery/selected-research.jpg)
 
-[IEEE ROBIO 2026 · first-author paper](projects/dgposegrasp/) · [SealGlyphPairs · first-author study](projects/glyph-vectorization/) · [ReDraw · second-author preprint](https://arxiv.org/abs/2611.24084)
+[IEEE ROBIO 2026 · first-author paper](projects/dgposegrasp/) · [SealGlyphPairs · first-author study](projects/glyph-vectorization/) · [ReDraw · second-author preprint](https://arxiv.org/abs/2611.24084) · [Embedded Systems & Robotics](#robotics-in-practice)
 
 ## Selected research
 
