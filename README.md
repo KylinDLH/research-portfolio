@@ -27,18 +27,30 @@ On 100 fresh degradation examples drawn from fonts and glyphs covered during tra
 
 For the same damaged character, a gap should remain open in a faithful tracing and may be filled in a reconstruction. I checked the alignment of degraded images, task-specific SVG targets, and baseline outputs so that comparisons rewarded the intended edit. I also drafted the English dataset section and prepared the pipeline diagrams and comparison panels. [Read the preprint](https://arxiv.org/abs/2611.24084) · [See the paired examples](projects/redraw/)
 
+[![How ReDraw pairs damaged inputs with different editing targets](gallery/redraw-pairs.jpg)](projects/redraw/)
+
 ### Dunhuang manuscripts · Tracing a generated character back to its sources
 
 I built a browser that takes a reader from a character label to a specific glyph on its manuscript page. It indexes **9,845 character labels and 2.23 million image-to-source mappings**. In a related generation study, I fine-tuned FontDiffuser on 11,757 samples from 408 manuscripts and compared using one versus three handwriting references. One failure I examined was whether the model copied the shape of a reference character when only its writing style should transfer. [Manuscript browser and audit code](projects/dunhuang/#visual-database) · [Generation experiments](projects/dunhuang/#reference-conditioned-generation)
 
+[![A Dunhuang character beside the manuscript page it came from, with its location marked](gallery/dunhuang-source-page.jpg)](projects/dunhuang/#follow-one-character-through-the-collection)
+
+[Follow this character through the search interface](projects/dunhuang/#follow-one-character-through-the-collection) · [Compare generated handwriting with the historical examples](gallery/dunhuang-generation.jpg)
+
 ## Robotics in practice
 
-- **Sensor recovery on an embedded flight controller** · Research assistant, UESTC. I traced an intermittent optical-flow timing bug in C and checked the fix by replaying the same synthetic sensor inputs against both versions. The replay shows exactly where the two versions diverge. [Timing trace and board verification](projects/robotics/#optical-flow-recovery)
-- **Strawberry picking on a mobile manipulator** · Undergraduate research fellowship, XJTLU. I worked on detection and localization and traced detections through the ROS 2 grasping workflow. The team demonstrated recognition and picking on the physical robot. [Robot integration and my contribution](projects/robotics/#strawberry-grasping)
+| Flight controller | Mobile manipulator |
+|:---|:---|
+| [<img src="gallery/optical-flow-replay.png" height="140" alt="Timing trace from the controlled firmware replay">](projects/robotics/#optical-flow-recovery)<br>**[Embedded sensor recovery](projects/robotics/#optical-flow-recovery)**<br>UESTC research assistant. I reproduced an intermittent sensor fault and compared the original and revised firmware. | [<img src="gallery/strawberry-ros2.png" height="140" alt="ROS 2 perception-to-pick workflow schematic">](projects/robotics/#strawberry-grasping)<br>**[Strawberry picking](projects/robotics/#strawberry-grasping)**<br>XJTLU research fellowship. I followed detections into the physical picking workflow to distinguish recognition errors from failed grasps. |
 
 ## Invention and software
 
-- **Heart-rate abnormality classification** · Third inventor on a published Chinese patent application combining transfer learning and dynamic graph convolution. [Patent record, CN120514393A](https://patents.google.com/patent/CN120514393A/en)
-- **Specialist consultation booking** · Java and Spring Boot. [Read the booking service](https://github.com/XJTLU-CPT202-25-26-Group1/Test/blob/b15bd74ad35bb5f998247006fdd67d5fd86fcecd/src/main/java/com/cpt202/booking/service/BookingService.java) · [Team workflow and tests](projects/software/#specialist-consultation-booking)
-- **PuPath campus navigation** · A mobile web app for finding routes on campus. [Try the prototype](https://xjtlu25-26-cpt208-groupb3-4.github.io/PuPath/) · [My role in the team](projects/software/#pupath-campus-navigation)
-- **Algorithms and data analysis** · [Java graph routing](projects/software/#java-algorithms-and-visualization) · [MATLAB EEG feature extraction](projects/software/#eeg-feature-exploration) · [University rankings analysis](projects/software/#ranking-data-audit) · [Image dataset audit](projects/software/#image-dataset-audit--work-in-progress)
+| | |
+|:---|:---|
+| [<img src="gallery/ecg-lead-graph.png" height="140" alt="Graph of ECG leads from the invention materials">](https://patents.google.com/patent/CN120514393A/en)<br>**[ECG lead-graph classification](https://patents.google.com/patent/CN120514393A/en)**<br>Third inventor, published application CN120514393A. The drawing shows how ECG leads are connected for graph convolution. | [<img src="gallery/booking-dashboard.png" height="140" alt="Appointment operations dashboard">](projects/software/#specialist-consultation-booking)<br>**[Consultation booking](projects/software/#specialist-consultation-booking)**<br>Java and Spring Boot. I worked on backend permissions and appointment state changes. |
+| [<img src="gallery/pupath-map.jpg" height="140" alt="Mobile campus map screen">](projects/software/#pupath-campus-navigation)<br>**[PuPath campus navigation](projects/software/#pupath-campus-navigation)**<br>Interactive mobile campus guide. [Try the prototype](https://xjtlu25-26-cpt208-groupb3-4.github.io/PuPath/). | [<img src="gallery/java-route.svg" height="140" alt="Route computed by the team program">](projects/software/#java-algorithms-and-visualization)<br>**[Java graph routing](projects/software/#java-algorithms-and-visualization)**<br>The program finds a route through intermediate stops and exports the result as a diagram. |
+| [<img src="gallery/eeg-map.png" height="140" alt="Map of EEG trial assignments">](projects/software/#eeg-feature-exploration)<br>**[EEG feature exploration](projects/software/#eeg-feature-exploration)**<br>A MATLAB map of 2,592 trials using 44 band-power features. | [<img src="gallery/ranking-audit.png" height="140" alt="Plots from the QS rankings analysis">](projects/software/#ranking-data-audit)<br>**[University rankings analysis](projects/software/#ranking-data-audit)**<br>A Python analysis of missing values, indicator correlations and country-level averages. |
+
+**[Plant image dataset audit](projects/software/#image-dataset-audit--work-in-progress)** · I measured image dimensions and inspected lesion annotations in the training split.
+
+[<img src="gallery/plant-image-audit.png" width="480" alt="Training image counts by image orientation">](projects/software/#image-dataset-audit--work-in-progress)

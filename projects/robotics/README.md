@@ -23,3 +23,7 @@
 ## Strawberry grasping
 
 **XJTLU Summer Undergraduate Research Fellowship, March–June 2025.** I worked on strawberry detection and localization for a mobile manipulator, prepared image annotations, and investigated missed detections under occlusion and changes in viewpoint. During ROS 2 integration, we followed each detection into the grasping workflow to distinguish recognition failures from cases where the robot identified the fruit but failed to pick it up. The team demonstrated recognition and grasping on the physical robot.
+
+![Schematic following one strawberry through detection, localization, and a pick attempt](../../gallery/strawberry-ros2.png)
+
+Workflow schematic of the integration checks we used on the ROS 2 project. A missed detection and a failed physical pick called for different follow-up tests.

@@ -4,6 +4,10 @@
 
 I contributed to the Java/Spring Boot backend of a team booking system, including permissions, appointment-state handling, and deployment. Customers request consultations, specialists manage their availability, and administrators handle changes. The booking lifecycle provided a concrete setting for deciding which user could make each state transition. [Team implementation](https://github.com/XJTLU-CPT202-25-26-Group1/Test) · [Team requirements and project resources](https://github.com/XJTLU-CPT202-25-26-Group1/Specialist-Consultation-Booking-Resources)
 
+![Team application showing the appointment operations dashboard and recent status changes](../../gallery/booking-dashboard.png)
+
+The team’s dashboard shows the review queue and recent appointment decisions. My contribution was on the Java backend supporting permissions and state changes.
+
 [Booking service implementation](https://github.com/XJTLU-CPT202-25-26-Group1/Test/blob/b15bd74ad35bb5f998247006fdd67d5fd86fcecd/src/main/java/com/cpt202/booking/service/BookingService.java) · [Corresponding service tests](https://github.com/XJTLU-CPT202-25-26-Group1/Test/blob/b15bd74ad35bb5f998247006fdd67d5fd86fcecd/src/test/java/com/cpt202/booking/booking/BookingServiceTest.java)
 
 ### Java algorithms and visualization
@@ -41,3 +45,7 @@ In a MATLAB laboratory project, I explored cross-subject EEG features with a sel
 ### Image dataset audit · work in progress
 
 In an undergraduate computer vision project, I examined image dimensions, RGB values, and lesion annotations in the training partition. I used validation and test partitions for split-size checks. The completed artifact at this stage is an exploratory analysis notebook.
+
+![Bar chart of 1,905 landscape, 621 portrait, and 89 square training images](../../gallery/plant-image-audit.png)
+
+I plotted the original image shapes from the saved audit of 2,615 plant-disease training images. The variation in shape is relevant when choosing how to resize an image before classification.
