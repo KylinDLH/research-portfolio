@@ -1,29 +1,44 @@
 # Linhua Dong
 
-I’m an Information and Computing Science undergraduate at Xi’an Jiaotong-Liverpool University. I work on perception for robots and historical documents. My recent projects ask when a controller can trust a sensor again, which grasp a robot should try next, and how to tell whether vectorization erased part of a character.
+I’m an Information and Computing Science undergraduate at Xi’an Jiaotong-Liverpool University. My computer vision research follows two questions. **How can a robot choose a grasp when transparent objects distort its depth readings? How much of a damaged character’s original ink survives when we turn it into a vector drawing?**
 
-## Selected work
+![Left, proposed and selected grasps on transparent objects in simulation. Right, a damaged small seal script glyph and a magnified detail of its vectorized strokes.](gallery/selected-research.jpg)
 
-| Project preview | Contribution and result |
-|:---|:---|
-| [<img src="gallery/optical-flow-replay.png" alt="Before and after the optical-flow firmware fix, tested on the same intermittent signal" width="370">](projects/robotics/#optical-flow-recovery) | **When should a UAV trust its optical-flow sensor again?** · Embedded C, STM32, FreeRTOS<br><br>At UESTC, I traced a timing bug to short pulses that kept resetting a loss timer. In a host replay, both firmware versions saw a valid pulse at 200 ms. The old gate accepted it. My revised gate waited for sustained recovery at 440 ms.<br><br>[Read the fault investigation](projects/robotics/#optical-flow-recovery) · [Inspect the replay data](projects/robotics/recovery-replay.csv) |
-| [<img src="projects/dgposegrasp/matched-scorers.png" alt="Matched grasp scorer comparison across five simulation seeds" width="370">](projects/dgposegrasp/) | **DGPoseGrasp** · First author, IEEE ROBIO 2026 (accepted)<br><br>I studied whether a robot could learn from the grasps it actually attempted. With the proposal generator fixed, our uncertainty-aware scorer achieved 69.4% success in simulated pile scenes, compared with 67.9% for the matched online MLP across five seeds.<br><br>[See the method and results](projects/dgposegrasp/) · [Inspect Table I data](projects/dgposegrasp/matched-scorers.csv) |
-| [<img src="gallery/seal-detail.jpg" alt="Magnified stroke contours from the same small seal script glyph across extraction methods" width="370">](projects/glyph-vectorization/) | **Preserving small seal script in editable SVG** · First-author research<br><br>I built paired training data and measured how much visible ink each method lost. On 100 new degradation instances of training-covered fonts and glyphs, the adapted model omitted 4.23% of reference ink. DocRes + Potrace omitted 16.48%.<br><br>[See the visual comparison](https://github.com/KylinDLH/detail-preserving-glyph-vectorization) · [Read the evaluation code](projects/glyph-vectorization/compare_rasters.py) |
+[IEEE ROBIO 2026 · first-author paper](projects/dgposegrasp/) · [SealGlyphPairs · first-author study](projects/glyph-vectorization/) · [ReDraw · second-author preprint](https://arxiv.org/abs/2611.24084)
 
-## Research collaborations
+## Selected research
 
-- **ReDraw** · Second author. I prepared paired data and baseline comparisons, helped write the dataset section, and drew figures for the study. [Data pipeline and preprint](projects/redraw/)
-- **Dunhuang manuscripts** · I linked glyphs to their manuscript pages and investigated how to generate a held-out character from handwriting references. [Search interface and SVG audit code](projects/dunhuang/#visual-database) · [Generation experiments](projects/dunhuang/#reference-conditioned-generation)
-- **Strawberry grasping** · I developed the visual detector and helped connect detections to a ROS 2 mobile manipulator for a physical picking demonstration. [Robot integration](projects/robotics/#strawberry-grasping)
+### DGPoseGrasp · Learning which grasp to try next
+**First author · Accepted at IEEE ROBIO 2026**
 
-## Software you can explore
+Transparent objects can distort depth readings. I studied whether a robot could make better choices by learning from its own attempts. We kept the grasp generator fixed and changed how its candidates were ranked. A Gaussian process estimated each grasp’s chance of success and its uncertainty. Every ten attempts, the scorer updated from the observed outcomes.
 
-| Project | Open the work |
-|---|---|
-| Specialist consultation booking · Java/Spring Boot | [Booking service](https://github.com/XJTLU-CPT202-25-26-Group1/Test/blob/b15bd74ad35bb5f998247006fdd67d5fd86fcecd/src/main/java/com/cpt202/booking/service/BookingService.java) · [Team workflow and tests](projects/software/#specialist-consultation-booking) |
-| PuPath · mobile campus navigation | [Try the prototype](https://xjtlu25-26-cpt208-groupb3-4.github.io/PuPath/) · [My role and the team’s design process](projects/software/#pupath-campus-navigation) |
-| Java graph algorithms · routing via intermediate stops | [View a computed route](gallery/java-route.svg) · [Read the implementation](projects/software/#java-algorithms-and-visualization) |
-| EEG features · MATLAB | [Band-power extractor and map](projects/software/#eeg-feature-exploration) |
-| Exploratory data analysis | [University rankings](projects/software/#ranking-data-audit) · [Image dataset audit](projects/software/#image-dataset-audit--work-in-progress) |
+Across five simulation seeds, mean grasp success in piles was **69.4%**, compared with **67.9%** for a matched online neural baseline. In packed scenes, the corresponding rates were **84.3% and 82.9%**. [System diagram and experiment](projects/dgposegrasp/) · [Five-seed comparison data](projects/dgposegrasp/matched-scorers.csv)
 
-**Related invention.** Third inventor on a published Chinese patent application for heart-rate abnormality classification using transfer learning and dynamic graph convolution. [CN120514393A](https://patents.google.com/patent/CN120514393A/en)
+### SealGlyphPairs · Preserving visible ink in small seal script
+**First author · Dataset and image-to-SVG model**
+
+A vector outline can look clean even after part of a stroke has vanished. I built **104,432 training pairs** that preserve the surviving ink as the target, adapted OmniSVG to these examples, and measured how much reference ink each method discarded. In the cover image, the orange box marks the source region enlarged in the vector detail.
+
+On 100 fresh degradation examples drawn from fonts and glyphs covered during training, the adapted model omitted **4.23% of reference ink**, compared with **16.48%** for DocRes + Potrace. [Side-by-side outputs](https://github.com/KylinDLH/detail-preserving-glyph-vectorization) · [Evaluation code](projects/glyph-vectorization/compare_rasters.py)
+
+### ReDraw · When should a missing stroke be filled?
+**Second author · Public preprint**
+
+For the same damaged character, a gap should remain open in a faithful tracing and may be filled in a reconstruction. I checked the alignment of degraded images, task-specific SVG targets, and baseline outputs so that comparisons rewarded the intended edit. I also drafted the English dataset section and prepared the pipeline diagrams and comparison panels. [Read the preprint](https://arxiv.org/abs/2611.24084) · [See the paired examples](projects/redraw/)
+
+### Dunhuang manuscripts · Tracing a generated character back to its sources
+
+I built a browser that takes a reader from a character label to a specific glyph on its manuscript page. It indexes **9,845 character labels and 2.23 million image-to-source mappings**. In a related generation study, I fine-tuned FontDiffuser on 11,757 samples from 408 manuscripts and compared using one versus three handwriting references. One failure I examined was whether the model copied the shape of a reference character when only its writing style should transfer. [Manuscript browser and audit code](projects/dunhuang/#visual-database) · [Generation experiments](projects/dunhuang/#reference-conditioned-generation)
+
+## Robotics in practice
+
+- **Sensor recovery on an embedded flight controller** · Research assistant, UESTC. I traced an intermittent optical-flow timing bug in C and checked the fix by replaying the same synthetic sensor inputs against both versions. The replay shows exactly where the two versions diverge. [Timing trace and board verification](projects/robotics/#optical-flow-recovery)
+- **Strawberry picking on a mobile manipulator** · Undergraduate research fellowship, XJTLU. I worked on detection and localization and traced detections through the ROS 2 grasping workflow. The team demonstrated recognition and picking on the physical robot. [Robot integration and my contribution](projects/robotics/#strawberry-grasping)
+
+## Invention and software
+
+- **Heart-rate abnormality classification** · Third inventor on a published Chinese patent application combining transfer learning and dynamic graph convolution. [Patent record, CN120514393A](https://patents.google.com/patent/CN120514393A/en)
+- **Specialist consultation booking** · Java and Spring Boot. [Read the booking service](https://github.com/XJTLU-CPT202-25-26-Group1/Test/blob/b15bd74ad35bb5f998247006fdd67d5fd86fcecd/src/main/java/com/cpt202/booking/service/BookingService.java) · [Team workflow and tests](projects/software/#specialist-consultation-booking)
+- **PuPath campus navigation** · A mobile web app for finding routes on campus. [Try the prototype](https://xjtlu25-26-cpt208-groupb3-4.github.io/PuPath/) · [My role in the team](projects/software/#pupath-campus-navigation)
+- **Algorithms and data analysis** · [Java graph routing](projects/software/#java-algorithms-and-visualization) · [MATLAB EEG feature extraction](projects/software/#eeg-feature-exploration) · [University rankings analysis](projects/software/#ranking-data-audit) · [Image dataset audit](projects/software/#image-dataset-audit--work-in-progress)
