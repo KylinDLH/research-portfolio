@@ -1,0 +1,4 @@
+scorer,seeds,pile_sr_mean_pct,pile_sr_sd_pct,pile_dr_mean_pct,pile_dr_sd_pct,packed_sr_mean_pct,packed_sr_sd_pct,packed_dr_mean_pct,packed_dr_sd_pct
+Online MLP,5,67.9,3.0,46.6,3.7,82.9,2.8,78.3,2.7
+Single-layer SVGP,5,68.8,2.7,47.2,3.9,83.6,2.9,78.7,2.6
+DGPoseGrasp,5,69.4,2.6,48.1,3.8,84.3,2.8,79.3,2.4
