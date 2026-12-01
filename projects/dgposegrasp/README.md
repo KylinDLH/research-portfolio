@@ -6,6 +6,10 @@ A transparent object can yield unreliable depth even when the proposal generator
 
 I pursued this work following my research internship at the International Academy of Artificial Intelligence Sciences and served as first author. The experiments below used Blender/PyBullet simulation.
 
+![DGPoseGrasp system diagram with simulation views and grasp candidates](../../gallery/grasp-system.png)
+
+Figure 1 from *DGPoseGrasp* (Dong, Peng, and Lei). Read from left to right. Rendered observations feed a frozen proposal generator. The learned scorer ranks the resulting poses, shown overlaid on the scene.
+
 ## How much did the scorer change the outcome?
 
 ![Matched-scorer means and standard deviations across five simulation seeds](matched-scorers.png)

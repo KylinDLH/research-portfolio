@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1142" height="364" viewBox="0 0 1142 364">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#444"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="571" y="32" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700">Case 3 Dijkstra Path</text>
+<text x="571" y="58" text-anchor="middle" font-family="Arial" font-size="14" fill="#444">L0001 to L0101 visit order L0105</text>
+<text x="571" y="80" text-anchor="middle" font-family="Arial" font-size="14" fill="#444">Total cost: 39</text>
+<line x1="150" y1="128" x2="180" y2="128" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="284" y1="128" x2="314" y2="128" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="418" y1="128" x2="448" y2="128" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="552" y1="128" x2="582" y2="128" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="686" y1="128" x2="716" y2="128" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="820" y1="128" x2="850" y2="128" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="954" y1="128" x2="984" y2="128" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1088,128 1108,187 46,187 46,246" fill="none" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="150" y1="246" x2="180" y2="246" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="284" y1="246" x2="314" y2="246" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="418" y1="246" x2="448" y2="246" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="552" y1="246" x2="582" y2="246" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="686" y1="246" x2="716" y2="246" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="820" y1="246" x2="850" y2="246" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="54" y="110" width="96" height="36" rx="6" fill="#4e79a7" stroke="#2f5d85"/>
+<text x="102" y="133" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#ffffff">L0001</text>
+<text x="61" y="103" font-family="Arial" font-size="11" fill="#555">1</text>
+<rect x="188" y="110" width="96" height="36" rx="6" fill="#f4f6f8" stroke="#6b7280"/>
+<text x="236" y="133" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#111827">L0340</text>
+<text x="195" y="103" font-family="Arial" font-size="11" fill="#555">2</text>
+<rect x="322" y="110" width="96" height="36" rx="6" fill="#f4f6f8" stroke="#6b7280"/>
+<text x="370" y="133" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#111827">L0339</text>
+<text x="329" y="103" font-family="Arial" font-size="11" fill="#555">3</text>
+<rect x="456" y="110" width="96" height="36" rx="6" fill="#f4f6f8" stroke="#6b7280"/>
+<text x="504" y="133" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#111827">L0247</text>
+<text x="463" y="103" font-family="Arial" font-size="11" fill="#555">4</text>
+<rect x="590" y="110" width="96" height="36" rx="6" fill="#f4f6f8" stroke="#6b7280"/>
+<text x="638" y="133" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#111827">L0017</text>
+<text x="597" y="103" font-family="Arial" font-size="11" fill="#555">5</text>
+<rect x="724" y="110" width="96" height="36" rx="6" fill="#f4f6f8" stroke="#6b7280"/>
+<text x="772" y="133" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#111827">L0128</text>
+<text x="731" y="103" font-family="Arial" font-size="11" fill="#555">6</text>
+<rect x="858" y="110" width="96" height="36" rx="6" fill="#f4f6f8" stroke="#6b7280"/>
+<text x="906" y="133" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#111827">L0107</text>
+<text x="865" y="103" font-family="Arial" font-size="11" fill="#555">7</text>
+<rect x="992" y="110" width="96" height="36" rx="6" fill="#f4f6f8" stroke="#6b7280"/>
+<text x="1040" y="133" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#111827">L0106</text>
+<text x="999" y="103" font-family="Arial" font-size="11" fill="#555">8</text>
+<rect x="54" y="228" width="96" height="36" rx="6" fill="#f28e2b" stroke="#b86616"/>
+<text x="102" y="251" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#ffffff">L0105</text>
+<text x="61" y="221" font-family="Arial" font-size="11" fill="#555">9</text>
+<rect x="188" y="228" width="96" height="36" rx="6" fill="#f4f6f8" stroke="#6b7280"/>
+<text x="236" y="251" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#111827">L0106</text>
+<text x="195" y="221" font-family="Arial" font-size="11" fill="#555">10</text>
+<rect x="322" y="228" width="96" height="36" rx="6" fill="#f4f6f8" stroke="#6b7280"/>
+<text x="370" y="251" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#111827">L0107</text>
+<text x="329" y="221" font-family="Arial" font-size="11" fill="#555">11</text>
+<rect x="456" y="228" width="96" height="36" rx="6" fill="#f4f6f8" stroke="#6b7280"/>
+<text x="504" y="251" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#111827">L0108</text>
+<text x="463" y="221" font-family="Arial" font-size="11" fill="#555">12</text>
+<rect x="590" y="228" width="96" height="36" rx="6" fill="#f4f6f8" stroke="#6b7280"/>
+<text x="638" y="251" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#111827">L0827</text>
+<text x="597" y="221" font-family="Arial" font-size="11" fill="#555">13</text>
+<rect x="724" y="228" width="96" height="36" rx="6" fill="#f4f6f8" stroke="#6b7280"/>
+<text x="772" y="251" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#111827">L0996</text>
+<text x="731" y="221" font-family="Arial" font-size="11" fill="#555">14</text>
+<rect x="858" y="228" width="96" height="36" rx="6" fill="#59a14f" stroke="#3f7a37"/>
+<text x="906" y="251" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#ffffff">L0101</text>
+<text x="865" y="221" font-family="Arial" font-size="11" fill="#555">15</text>
+<rect x="54" y="320" width="16" height="16" rx="3" fill="#4e79a7" stroke="#6b7280"/>
+<text x="78" y="333" font-family="Arial" font-size="13" fill="#222">Start</text>
+<rect x="194" y="320" width="16" height="16" rx="3" fill="#f28e2b" stroke="#6b7280"/>
+<text x="218" y="333" font-family="Arial" font-size="13" fill="#222">Required via node</text>
+<rect x="404" y="320" width="16" height="16" rx="3" fill="#59a14f" stroke="#6b7280"/>
+<text x="428" y="333" font-family="Arial" font-size="13" fill="#222">Destination</text>
+<rect x="594" y="320" width="16" height="16" rx="3" fill="#f4f6f8" stroke="#6b7280"/>
+<text x="618" y="333" font-family="Arial" font-size="13" fill="#222">Intermediate node</text>
+</svg>
